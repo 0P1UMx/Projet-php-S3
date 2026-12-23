@@ -1,0 +1,15 @@
+# Secrets locaux et fichiers temporaires
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.bak
+
+# Outils et fichiers générés
+.phpunit.cache/
+coverage/
+vendor/
+node_modules/
+.DS_Store
+Thumbs.db

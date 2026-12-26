@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         } catch (PDOException $erreur) {
             $typeMessage = 'error';
-            $messageContact = 'La table des messages est introuvable. Réimportez le fichier database.sql dans phpMyAdmin puis réessayez.';
+            $messageContact = 'La messagerie est momentanément indisponible. Réessayez plus tard.';
         }
     }
 }

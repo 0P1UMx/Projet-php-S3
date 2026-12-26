@@ -1,15 +1,25 @@
-# Secrets locaux et fichiers temporaires
-.env
-.env.*
-!.env.example
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Réglages de l’éditeur
+.vscode/
+.idea/
+
+# Journaux et fichiers temporaires
 *.log
 *.tmp
 *.bak
+.env
+.env.*
+!.env.example
 
-# Outils et fichiers générés
+# Dépendances générées
+/vendor/
+node_modules/
 .phpunit.cache/
 coverage/
-vendor/
-node_modules/
-.DS_Store
-Thumbs.db
+
+# Configuration locale
+includes/config.local.php

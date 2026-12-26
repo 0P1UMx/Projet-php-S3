@@ -33,3 +33,23 @@ Les contrôles ci-dessous sont ceux exécutés par Codex. Avant le dépôt, chaq
 
 - **Documentation consultée par Codex :** le manuel PHP confirme que `PDOStatement::bindValue()` associe une valeur à un marqueur nommé ou positionnel et que le troisième argument peut préciser un type PDO. Dans SPORTIFY, `includes/requetes.php` passe `PDO::PARAM_INT` pour `LIMIT` et `OFFSET`. Source : [manuel PHP — PDOStatement::bindValue](https://www.php.net/manual/en/pdostatement.bindvalue.php).
 - **Vérification personnelle encore à faire :** la consigne demandait d’écrire trois lignes expliquant d’abord `rechercherLivres()` avant de lire l’explication de l’assistant. Cette étape n’a pas été faite avant l’aide de Codex et ne peut pas être reconstituée honnêtement après coup. Écrivez maintenant, de mémoire et avec vos propres mots, trois lignes sur l’équivalent du projet (`rechercherProduits()`), puis comparez avec `EXAMEN-BLANC.md` et notez ce que vous aviez oublié.
+
+## Entrée n° 4 — 26/12/2026 — Mise en ligne et réparation de la base
+
+Cette entrée consigne les actions précédentes dont la date exacte n’a pas été notée ici.
+
+- **Outil et mode** — Codex en conversation et édition du projet.
+- **Ma demande** — Ajouter SPORTIFY au dépôt GitHub existant, puis corriger les erreurs de connexion et d’inscription.
+- **Ce que l’IA a produit** — Le projet a été ajouté au dépôt Projet-php-S3 sur main. Les tables users, favorites et contact_inquiries manquantes ont été ajoutées à la base locale.
+- **Ce qui a été vérifié** — Les pages de connexion et d’inscription ont répondu après la création des tables. Le catalogue existant a été conservé.
+- **Choix effectués** — Les tables ont été ajoutées à la base existante sans réimporter tout le catalogue.
+- **Ce que j’ai appris** — À compléter par le membre qui a suivi cette mission avec ses propres observations.
+
+## Entrée n° 5 — 26/12/2026 — Finalisation du rendu
+
+- **Outil et mode** — Codex en conversation et édition du projet.
+- **Ma demande** — Corriger les points possibles de la checklist du professeur et expliquer les tâches restantes.
+- **Ce que l’IA a produit** — README selon le modèle fourni, .gitignore complété, import SQL sélectionnable dans une base vide, compte membre de démonstration, configuration locale facultative et messages d’erreur génériques.
+- **Ce qui a été vérifié** — Import dans une base vide, syntaxe PHP, parcours de compte et d’administration sur une copie isolée, panier, favoris, contact, recommandations et refus d’une action sans jeton. Les résultats détaillés figurent dans AUDIT.md.
+- **Choix effectués** — Les produits manquants ont été ajoutés à la base locale. Les anciens libellés ont été actualisés lorsque leur valeur correspondait au texte initial. Les comptes et messages personnels n’ont pas été exportés dans Git.
+- **Ce que j’ai appris** — À compléter par chaque membre après lecture et vérification personnelle.

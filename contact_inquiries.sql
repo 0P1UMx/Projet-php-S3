@@ -1,4 +1,3 @@
-USE sportify;
 
 CREATE TABLE IF NOT EXISTS contact_inquiries (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,

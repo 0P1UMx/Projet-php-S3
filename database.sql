@@ -1,7 +1,5 @@
 -- SPORTIFY catalog for XAMPP / MySQL / MariaDB.
--- Import this file in phpMyAdmin. It creates the database and seeds 120 products.
-CREATE DATABASE IF NOT EXISTS sportify CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE sportify;
+-- Select an empty database in phpMyAdmin before importing. The script seeds 120 products.
 
 CREATE TABLE IF NOT EXISTS categories (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -81,7 +79,8 @@ CREATE TABLE IF NOT EXISTS favorites (
 
 -- Compte de démonstration exigé pour la correction ; changez son mot de passe après le premier accès.
 INSERT IGNORE INTO users (name, email, password_hash, role) VALUES
-    ('Administrateur SPORTIFY', 'admin@sportify.ma', '$2y$10$CtG056okQ06N/szpoVzV8e.U4Wgu/TKkYgnDa0Rl/r.eKPMffcjly', 'admin');
+    ('Administrateur SPORTIFY', 'admin@sportify.ma', '$2y$10$CtG056okQ06N/szpoVzV8e.U4Wgu/TKkYgnDa0Rl/r.eKPMffcjly', 'admin'),
+    ('Membre de démonstration', 'membre@sportify.ma', '$2y$10$6z4AxZWQZB0BkWq6o4L32ej2FKDR9U7jvnoTqCBiZL/eGDHv9qwKK', 'member');
 
 INSERT INTO categories (id, slug, name) VALUES
     (1, 'football', 'Football'),

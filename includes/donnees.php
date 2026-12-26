@@ -50,5 +50,5 @@ try {
     }
 } catch (PDOException $erreur) {
     http_response_code(503);
-    exit('Les tables SPORTIFY sont introuvables ou inaccessibles. Importez database.sql dans phpMyAdmin puis actualisez cette page.');
+    exit('Les tables SPORTIFY sont introuvables ou inaccessibles. Importez sql/base.sql dans phpMyAdmin puis actualisez cette page.');
 }

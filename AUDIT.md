@@ -1,50 +1,42 @@
-# SPORTIFY — audit de livraison
+# SPORTIFY — Audit de livraison
 
-Date de la revue : 16/12/2026
+Date de la revue du 26 décembre 2026
 
-## Périmètre contrôlé
+## Périmètre
 
-Pages PHP, connexion PDO, requêtes SQL, comptes, favoris, panier de session, formulaires, routes d’administration, import SQL, documentation et tests des fonctions `tronquer()` et `depuisQuand()`.
+Pages PHP, base MySQL, comptes, catalogue, panier, recommandations, favoris, contact, administration et documentation.
 
-## Vérifications effectuées
+## Import SQL vérifié
 
-- Vérification de syntaxe PHP avec `php -l` sur les pages et les fichiers inclus.
-- Exécution de `test-fonctions.php` : texte accentué, texte plus court que la limite, mot unique trop long, âge en minutes/heures, date ancienne, date invalide et date future.
-- Revue statique des requêtes : les valeurs variables passent par PDO préparé; `LIMIT` et `OFFSET` sont liés comme entiers.
-- Revue statique des relations SQL : catégories-produits en 1-N; favoris et sports reliés par des clés étrangères; suppression en cascade des liens favoris et sportifs.
-- Revue des formulaires qui modifient des données : jeton CSRF vérifié côté serveur; changements de panier et favoris rattachés au membre/session approprié.
+Le fichier [sql/base.sql](sql/base.sql) a été importé sans erreur dans une nouvelle base vide, sportify_test_import_20261226193230_7957, avec MariaDB de XAMPP.
 
-## Résultat de la revue de sécurité
+Le contrôle effectué juste après l’import a donné 7 tables, 120 produits, 12 catégories, 5 clés étrangères et un compte de démonstration pour chacun des rôles administrateur et membre. Les essais suivants ont ajouté des données fictives à cette base de test. Elle a été conservée pour permettre de vérifier le résultat.
 
-- Les mots de passe des membres sont créés avec `password_hash()` et contrôlés avec `password_verify()`.
-- Le rôle administrateur est attribué uniquement par la base; le formulaire d’inscription ne reçoit pas de champ de rôle.
-- Les pages d’administration et la boîte de réception exigent une session administrateur.
-- Le propriétaire des favoris est déterminé à partir de la session, jamais d’un champ de formulaire.
-- Les valeurs dynamiques affichées sont échappées avec `e()`/`htmlspecialchars()`.
-- La suppression de produit est une requête POST protégée par CSRF, avec confirmation dans l’interface.
-- Les messages de contact sont enregistrés en base et ne prétendent pas être envoyés par email.
+Le catalogue local sportify contenait 40 produits. Les 80 produits manquants et leurs associations ont été ajoutés sans remplacer les produits existants. Les anciens libellés de démonstration ont été actualisés uniquement lorsque la valeur locale correspondait encore au texte initial. Le contrôle final a trouvé 120 produits et aucune différence de champs produit ou de liens produit-sport avec le jeu de démonstration testé.
 
-## Limites restantes avant dépôt
+## Contrôles PHP et parcours
 
-- Apache et MySQL n’étaient pas à l’écoute sur les ports locaux lors de la revue. L’import dans une base vide, la connexion avec les comptes, les scénarios CSRF et les parcours navigateur doivent encore être vérifiés dans XAMPP.
-- Le compte administrateur et son mot de passe sont des identifiants de démonstration imposés par la consigne. Ils sont réservés à l’environnement local de correction.
-- Le site ne propose pas de commande, paiement, suivi de stock unitaire ni envoi de mail. Ces fonctions ne sont pas annoncées comme actives.
-- Les photos et polices sont chargées depuis des services externes et nécessitent une connexion internet.
-- L’étudiant doit relire l’implémentation, compléter sa réflexion personnelle dans `JOURNAL-IA.md`, importer `sql/base.sql` dans une base vide et réaliser la checklist du README avant le dépôt.
+- Les 24 fichiers PHP passent la vérification de syntaxe avec PHP de XAMPP.
+- Les exemples de tronquer() et depuisQuand() ont été exécutés avec des textes accentués et plusieurs cas de dates.
+- Sur une copie temporaire reliée à la base de test, le serveur PHP a servi les pages d’accueil, catalogue, présentation, contact, connexion, inscription et fiche produit.
+- L’inscription, la déconnexion et la reconnexion d’un membre ont réussi. Un membre a reçu un refus en ouvrant l’administration.
+- L’ajout et le retrait d’un favori, la recherche, le panier, les recommandations et le formulaire de contact ont été vérifiés.
+- L’administration a permis la connexion, la pagination, la consultation des messages ainsi que l’ajout, la modification et la suppression d’un produit de test.
+- Les valeurs d’un formulaire de contact invalide ont été conservées. Une action sans jeton CSRF a été refusée.
+- Une exception de test a affiché une page générique sans détail technique.
+- Les pages d’accueil, connexion et inscription du site XAMPP local ont répondu avec un statut HTTP 200.
 
-## Vérification documentaire et dernière correction
+## Mesures présentes
 
-Le manuel PHP a été consulté pour `PDOStatement::bindValue()` : il décrit le lien entre la valeur fournie et un marqueur de requête préparée, ainsi que le paramètre de type PDO. Référence : [manuel PHP — PDOStatement::bindValue](https://www.php.net/manual/en/pdostatement.bindvalue.php). La balise `<main>` partagée a aussi été corrigée afin qu’elle englobe le contenu de chaque page jusqu’au pied de page.
-## Derniers résultats locaux
+- Les requêtes utilisent PDO et des paramètres préparés.
+- Les affichages dynamiques utilisent la fonction e() ou une conversion numérique adaptée.
+- Les formulaires de modification vérifient un jeton CSRF et les pages d’administration vérifient le rôle.
+- Les mots de passe sont hachés avec password_hash() et vérifiés avec password_verify().
+- Les favoris sont associés à l’identifiant de la session. Les clés étrangères retirent les liens lors de la suppression d’un produit.
+- Les erreurs techniques non traitées sont enregistrées dans le journal PHP et une réponse générique est affichée au visiteur.
 
-- Les 23 fichiers PHP passent `php -l` avec le PHP fourni par XAMPP.
-- `test-fonctions.php` affiche les résultats attendus pour les exemples imposés et les dates; un test direct supplémentaire confirme le comportement avec des espaces répétés.
-- Le script SQL contient 120 produits, 12 catégories, 10 sports et 143 associations produit-sport. `database.sql` et `sql/base.sql` ont le même SHA-256.
-- Aucun appel direct à `PDO::query()` n’a été trouvé; les requêtes PHP passent par `prepare()` et `execute()`.
-- Aucun fichier Python n’est présent dans le projet.
-- Apache et MySQL ne sont pas en écoute localement pendant cette vérification; le test d’import et les scénarios navigateur ne sont donc pas certifiés.
-## Dernier contrôle des formulaires et sessions
+## Limites
 
-- Le formulaire de contact utilise maintenant POST/Redirect/GET après enregistrement; actualiser la page de succès ne renvoie pas une deuxième fois le même message.
-- `utilisateurCourant()` vérifie la forme des données de session avant de les utiliser dans l’en-tête et les contrôles d’accès.
-- La page de modification refuse les identifiants non textuels ou invalides au lieu de les interpréter comme une création.
+Les contrôles réalisés couvrent les parcours décrits et les cas indiqués. Ils ne constituent pas un audit exhaustif de sécurité ni une vérification sur chaque ordinateur du groupe. Les photos et polices externes nécessitent une connexion Internet. Le panier reste en session et aucun paiement ou envoi de courriel n’est intégré.
+
+Chaque membre doit encore vérifier l’installation sur son poste, relire le code et compléter ses observations personnelles dans [JOURNAL-IA.md](JOURNAL-IA.md).

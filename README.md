@@ -4,7 +4,9 @@ SPORTIFY est une boutique de matériel et de vêtements de sport destinée aux v
 
 ## Équipe
 
-Ajouter ici le prénom, le nom et le rôle principal de chaque membre du groupe avant le rendu. Les noms et les contributions réelles restent à renseigner.
+**Membres du groupe** — Omar, Ismail, Ikram et Safaa.
+
+Nous avons travaillé ensemble sur SPORTIFY. Le travail du groupe comprend la création des pages PHP, la gestion de la base MySQL, la présentation du site et la vérification des fonctionnalités. Nous partageons nos idées et nous relisons le projet pour pouvoir l’expliquer à la soutenance.
 
 ## Fonctionnalités
 
@@ -87,4 +89,4 @@ Le point d’étape était prévu le 25 décembre. Pour le rendu du 26 décembre
 
 Le message sur Classroom doit contenir le nom du groupe, les noms des membres, une phrase sur SPORTIFY, le lien GitHub et les identifiants du compte administrateur de test. Un seul membre dépose le message.
 
-Chaque membre doit utiliser son propre compte GitHub pour ses contributions, puis synchroniser son travail. Les noms et rôles de la section Équipe doivent être complétés avec les contributions réelles.
+Chaque membre doit utiliser son propre compte GitHub pour ses contributions, puis synchroniser son travail. Ajoutez les noms de famille à la section Équipe si le professeur les demande.

@@ -53,3 +53,12 @@ Cette entrée consigne les actions précédentes dont la date exacte n’a pas �
 - **Ce qui a été vérifié** — Import dans une base vide, syntaxe PHP, parcours de compte et d’administration sur une copie isolée, panier, favoris, contact, recommandations et refus d’une action sans jeton. Les résultats détaillés figurent dans AUDIT.md.
 - **Choix effectués** — Les produits manquants ont été ajoutés à la base locale. Les anciens libellés ont été actualisés lorsque leur valeur correspondait au texte initial. Les comptes et messages personnels n’ont pas été exportés dans Git.
 - **Ce que j’ai appris** — À compléter par chaque membre après lecture et vérification personnelle.
+
+## Entrée n° 6 — 26/12/2026 — Images du catalogue
+
+- **Outil et mode** — Codex, conversation et modification du projet.
+- **Ma demande** — Corriger les images manquantes et répétées des produits.
+- **Ce que l’IA a produit** — 120 illustrations SVG locales, des chemins d’images mis à jour dans les exports SQL, une migration ciblée pour la base existante et une image de remplacement en cas d’échec. Le formulaire d’administration accepte aussi les chemins locaux.
+- **Ce qui a été vérifié par Codex** — Les fichiers PHP modifiés passent `php -l`. Les 120 SVG ont été analysés comme XML et leurs empreintes sont distinctes. La mise à jour ciblée a été appliquée à la base locale, puis les 120 chemins ont été comptés. Apache a répondu avec les pages et les images sélectionnées.
+- **Choix effectués** — Les photos libres trouvées montraient parfois des scènes ou du matériel inadapté. Des illustrations originales ont été retenues pour garder une représentation cohérente et disponible hors ligne.
+- **Ce que j’ai appris** — À compléter après avoir consulté le catalogue et vérifié personnellement une fiche produit.

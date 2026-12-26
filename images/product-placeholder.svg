@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 780" role="img" aria-labelledby="title">
+  <title id="title">Illustration de remplacement SPORTIFY</title>
+  <rect width="720" height="780" fill="#e9e8e2"/>
+  <path d="M0 560 720 390v390H0Z" fill="#deddd5"/>
+  <g transform="translate(360 365) rotate(-24)" fill="#292d2a">
+    <rect x="-159" y="-13" width="318" height="26" rx="7"/>
+    <rect x="-142" y="-75" width="38" height="150" rx="10"/>
+    <rect x="-181" y="-55" width="36" height="110" rx="9"/>
+    <rect x="104" y="-75" width="38" height="150" rx="10"/>
+    <rect x="145" y="-55" width="36" height="110" rx="9"/>
+    <path d="M-91-5h182v10H-91z" fill="#f15b2a"/>
+  </g>
+  <text x="360" y="640" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" letter-spacing="5" fill="#575b55">SPORTIFY</text>
+</svg>

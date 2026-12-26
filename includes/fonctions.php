@@ -5,6 +5,12 @@ function e($valeur)
     return htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8');
 }
 
+/** Prépare l’image et affiche une illustration locale si son chargement échoue. */
+function attributsImageProduit(string $image): string
+{
+    return 'src="' . e($image) . '" onerror="this.onerror=null;this.src=\'images/product-placeholder.svg\'"';
+}
+
 /**
  * Retourne le nom d’une catégorie ou un libellé de secours.
  */
@@ -41,7 +47,7 @@ function afficherCarteProduit($produit, $categories, $raison = '')
 {
     $nom = e($produit['nom']);
     $description = e($produit['description']);
-    $image = e($produit['image']);
+    $image = attributsImageProduit($produit['image']);
     $categorie = e(nomCategorie($produit['categorie'], $categories));
     $badge = trim($produit['badge']) !== ''
         ? '<span class="product-badge">' . e($produit['badge']) . '</span>'
@@ -49,7 +55,7 @@ function afficherCarteProduit($produit, $categories, $raison = '')
 
     echo '<article class="product-card">';
     echo '<div class="product-image-wrap">';
-    echo '<img src="' . $image . '" alt="' . $nom . '" loading="lazy">';
+    echo '<img ' . $image . ' alt="' . $nom . '" loading="lazy">';
     echo $badge;
     echo '</div>';
     echo '<div class="product-info">';

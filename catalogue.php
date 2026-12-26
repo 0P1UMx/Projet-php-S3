@@ -102,7 +102,7 @@ include __DIR__ . '/includes/header.php';
                     <input type="hidden" name="action" value="mettre_a_jour">
                     <?php foreach ($lignesPanier as $ligne): ?>
                         <div class="cart-row">
-                            <img src="<?= e($ligne['image']) ?>" alt="<?= e($ligne['nom']) ?>" loading="lazy">
+                            <img <?= attributsImageProduit($ligne['image']) ?> alt="<?= e($ligne['nom']) ?>" loading="lazy">
                             <div class="cart-item-info">
                                 <span class="product-category"><?= e(nomCategorie($ligne['categorie'], $categories)) ?></span>
                                 <h3><?= e($ligne['nom']) ?></h3>

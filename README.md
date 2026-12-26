@@ -27,6 +27,12 @@ Pour essayer un import dans une base vide, créer par exemple **test_import**, l
 
 Le fichier [database.sql](database.sql) est une copie de compatibilité de base.sql. Un seul import suffit.
 
+### Mettre à jour les images d’une base existante
+
+Les 120 illustrations du catalogue sont enregistrées dans `images/products/` et fonctionnent sans connexion Internet. Pour une base déjà installée, sélectionnez `sportify` dans phpMyAdmin, puis importez [sql/update-product-images.sql](sql/update-product-images.sql). Ce script remplace uniquement les liens d’images d’origine qui n’ont pas été modifiés. Il conserve les produits, comptes et messages existants. Il n’est pas nécessaire de réimporter `base.sql`.
+
+Dans l’administration, le champ image accepte une URL HTTP(S) ou le chemin d’un fichier local existant dans `images/products/`. Si une image distante ne charge pas, une illustration de remplacement apparaît.
+
 ## Comptes de test
 
 | Rôle | Email | Mot de passe |
@@ -60,7 +66,7 @@ GitHub Copilot a proposé une première version de tronquer(). Codex a aidé à 
 
 Les pages PHP chargent la configuration, les données et les fonctions nécessaires. Les éléments communs se trouvent dans includes/ et les styles dans [css/style.css](css/style.css). Les requêtes de gestion sont regroupées dans includes/requetes.php. Les validations partagées se trouvent dans includes/validation.php.
 
-[EXAMEN-BLANC.md](EXAMEN-BLANC.md) propose des questions et exercices corrigés. [AGENTS.md](AGENTS.md) décrit les règles du projet. Les images et polices externes nécessitent une connexion à Internet.
+[EXAMEN-BLANC.md](EXAMEN-BLANC.md) propose des questions et exercices corrigés. [AGENTS.md](AGENTS.md) décrit les règles du projet. Les illustrations du catalogue sont locales. Les polices et certaines images de présentation externes nécessitent une connexion à Internet.
 
 ## Vérification
 

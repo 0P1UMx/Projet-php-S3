@@ -44,7 +44,7 @@ include __DIR__ . '/includes/header.php';
 ?>
 <section class="section product-detail-section">
     <div class="container product-detail-layout">
-        <div class="product-detail-image"><img src="<?= e($produit['image']) ?>" alt="<?= e($produit['nom']) ?>"></div>
+        <div class="product-detail-image"><img <?= attributsImageProduit($produit['image']) ?> alt="<?= e($produit['nom']) ?>"></div>
         <div class="product-detail-copy">
             <p class="eyebrow"><?= e(nomCategorie($produit['categorie'], $categories)) ?></p>
             <h1><?= e($produit['nom']) ?></h1>

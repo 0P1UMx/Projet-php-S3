@@ -52,8 +52,11 @@ function validerProduit(array $donnees, array $idsCategories, array $idsSports):
     }
     $urlValide = filter_var($image, FILTER_VALIDATE_URL) !== false;
     $schemaImage = $urlValide ? parse_url($image, PHP_URL_SCHEME) : '';
-    if (!$urlValide || !in_array(strtolower((string) $schemaImage), array('http', 'https'), true) || strlen($image) > 700) {
-        $erreurs['image_url'] = 'Saisissez une URL d’image HTTP ou HTTPS valide.';
+    $imageLocale = preg_match('/\Aimages\/products\/[a-z0-9-]+\.(jpg|jpeg|png|svg)\z/', $image) === 1
+        && is_file(__DIR__ . '/../' . $image);
+    $imageDistante = $urlValide && in_array(strtolower((string) $schemaImage), array('http', 'https'), true);
+    if ((!$imageLocale && !$imageDistante) || strlen($image) > 700) {
+        $erreurs['image_url'] = 'Saisissez une URL HTTP ou HTTPS valide, ou le chemin d’une image locale existante.';
     }
 
     $sportsChoisis = isset($donnees['sport_ids']) && is_array($donnees['sport_ids']) ? $donnees['sport_ids'] : array();
